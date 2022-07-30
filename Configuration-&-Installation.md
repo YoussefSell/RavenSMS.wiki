@@ -1,17 +1,17 @@
   # 
 Installing RavenSMS is divided into two steps:
 
-### 1- Client setup:
+### 1- Client setup
 the first step is to prepare your client device, you will need to have an Android phone with a SIM card then you need to install the RavenSMS app on it.  
 the APK file of the app can be found on the [releases page](https://github.com/YoussefSell/RavenSMS/releases)
 
 once the app is installed we can move to the second step.
 
-### 2- Server setup:
+### 2- Server setup
 now in your ASP core project install RavenSMS `Install-Package RavenSMS`.  
 **NOTE**: _RavenSMS is built on .NET 6, so your project needs to be at least targeting .NET 6 or above._
 
-after installing the package add RavenSMS in the services configuration
+after installing the package add RavenSMS to the services configuration
 ```csharp
 builder.Services
     .AddRavenSMS(config =>
@@ -20,7 +20,7 @@ builder.Services
         config.UseInMemoryStores();
     });
 ```
-and in your app pipline endpoints configuration add RavenSMS Hub
+and in your app pipeline endpoints configuration add RavenSMS Hub
 ```csharp
 app.MapRavenSmsHub();
 ```
@@ -28,9 +28,9 @@ a complete example of the configuration can be found on the [sample app](https:/
 
 now that we have everything installed and configured let's connect your client (phone) with the server.
 
-### 3- Connect Client to Server:
+### 3- Connect Client to Server
 
-now start your ASP core project and follow this steps:
+now start your ASP core project and follow these steps:
 
 1. first navigate to `/RavenSMS/Clients`, here you will see a client already added for you by default.
 2. click on the *Setup* action.
