@@ -14,3 +14,13 @@ there are two main components in the RavenSMS architecture:
 when you send a message from the RavenSMS server the message will be queued for immediate delivery or after a delay. then when it is time to send the message a WebSocket command is sent to the client (your phone) using SignalR with the message details and the message will be sent.
 
 ![ravensms demo](https://github.com/YoussefSell/RavenSMS/blob/master/assets/screenshots/ravensms-demo.gif)
+
+## Concepts
+
+### Server
+is just an ASP core web app with the RavenSMS package installed on it, which utilizes WebSockets to communicate to connected clients. also, it provides a centralized management system, where you can manage your connected clients, see statistics, and the sending history of messages, Through a custom [dashboard](https://github.com/YoussefSell/RavenSMS/wiki/Dashboard).
+
+### Client
+a client is the receiver of the WebSockets commands to send SMS messages. for now we only have one type of clients wich is a phone with RavenSMS app installed on it. in the future, we will try to add other types of clients like Raspberrypi, Arduino, and SMS modems, etc.
+
+
