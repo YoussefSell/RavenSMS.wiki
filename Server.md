@@ -22,7 +22,8 @@ then in your client, you can see the server name and id
 So now if you have multiple servers You can know each one of them, like Dev Server, Staging Server, etc.
 
 ## Stores & Queues
-RavenSMS requires a store to persist the client's configuration and messages sending history, and a queue to process messages and events.  
+RavenSMS requires a store to persist the client's configuration and messages sending history,
+and a queue to process messages and events.  
 by default when you install RavenSMS you get a default InMemory Store and Queue.
 ```csharp
 builder.Services
@@ -32,9 +33,9 @@ builder.Services
         config.UseInMemoryStores();
     });
 ```
-the call to `UseInMemoryQueue()` and `UseInMemoryStores()` configure RavenSMS to use the InMemory implementation of the Store and Queue, while this approach is great when you playing around, you will lose all your data once the server is shutdown.
+the call to `UseInMemoryQueue()` and `UseInMemoryStores()` configure RavenSMS to use the InMemory implementation of the Store and the Queue, while this approach is great when you playing around, you will lose all your data once the server is shutdown.  
 
-to fix this issue we have introduced multiple implementations for the stores and queues.
+a better approach is to use one of the following implementations:
 
 ### EntityFramework Stores
 if you are using EF core in your project you can integrate it with Raven SMS to allow it to persist its data through EF core.  
