@@ -19,4 +19,32 @@ builder.Services
 then in your client, you can see the server name and id  
 ![ravensms demo](https://github.com/YoussefSell/RavenSMS/blob/master/assets/screenshots/server_name_id_index.png)
 
-So now if you have multiple servers you can know each one is, like Dev Server, Staging Server etc.
+So now if you have multiple servers You can know each one of them, like Dev Server, Staging Server, etc.
+
+## Stores & Queues
+RavenSMS requires a store to persist the client's configuration and messages sending history, and a queue to process messages and events.  
+by default when you install RavenSMS you get a default InMemory Store and Queue.
+```csharp
+builder.Services
+    .AddRavenSMS(config =>
+    {
+        config.UseInMemoryQueue();
+        config.UseInMemoryStores();
+    });
+```
+the call to `UseInMemoryQueue()` and `UseInMemoryStores()` configure RavenSMS to use the InMemory implementation of the Store and Queue, while this approach is great when you playing around, you will lose all your data once the server is shutdown.
+
+to fix this issue we have introduced multiple implementations for the stores and queues.
+
+### EntityFramework Stores
+if you are using EF core in your project you can integrate it with Raven SMS to allow it to persist its data through EF core.  
+for more details check out the [Stores page](https://github.com/YoussefSell/RavenSMS/wiki/Stores)
+
+### Hangfire Queue
+also if you are using Hangfire in your project you can use it as the Queue manager for RavenSMS.  
+for more details check out the [Queues page](https://github.com/YoussefSell/RavenSMS/wiki/Queues)
+
+### Coravel Queue
+also if you are using Coravel in your project you can use it as the Queue manager for RavenSMS.  
+for more details check out the [Queuespage](https://github.com/YoussefSell/RavenSMS/wiki/Queues)
+
